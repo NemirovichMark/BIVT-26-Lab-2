@@ -135,9 +135,26 @@ namespace Lab2
             double SS = 0;
             double SY = 0;
 
-            // code here
+            double eps = 0.0001;
 
-            // end
+            for (double x = a; x <= b + 1e-12; x += h)
+            {
+                double num = x;
+                double den = 1.0;
+                double term = num / den;
+                double s = term;
+
+                for (int i = 1; Math.Abs(term) >= eps; i++)
+                {
+                    num = -num * x * x;
+                    den += 2.0;
+                    term = num / den;
+                    s += term;
+                }
+
+                SS += s;
+                SY += Math.Atan(x);
+            }
 
             return (SS, SY);
         }
